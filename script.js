@@ -1,29 +1,35 @@
-alert("Boas vindas");
+function Jogar() {
+    alert("Boas-vindas");
 
-let nomeJogador = prompt("Digite seu nome");
+    let nomeJogador = prompt("Digite seu nome");
 
-let querJogar = confirm("Deseja jogar?");
+    let querJogar = confirm("Deseja jogar?");
 
-const numeroSecreto = 7;
-let tipoEntrada = typeof numeroDigitado;
+    //const numeroSecreto = 7;
+    let tipoEntrada = typeof numeroDigitado;
 
-let acertou = false;
 
-if (querJogar) {
-    boaSorte(nomeJogador);
+    if (querJogar) {
+        boaSorte(nomeJogador);
 
-    while (acertou === false) {
-        numeroDigitado = prompt("Digite o número Secreto:");
-        numeroDigitado = Number(numeroDigitado);
-        acertou = checkNumber(numeroDigitado, numeroSecreto);
+        const numeroSecreto = gerarNumeroSecreto(100);
+        let acertou = false;
+
+
+        while (acertou === false) {
+            numeroDigitado = prompt("Digite o número Secreto:");
+            numeroDigitado = Number(numeroDigitado);
+            acertou = checkNumber(numeroDigitado, numeroSecreto);
+
+        }
 
     }
-}
-else {
-    alert("Que pena, até a próxima ");
-}
 
+    else {
+        alert("Que pena, até a próxima ");
+    }
 
+}
 
 
 
